@@ -1,0 +1,22 @@
+{
+  "name": "trace-redact-gate",
+  "version": "0.1.0",
+  "description": "Scrub span payloads before export: stable keyed pseudonyms, redaction on the parsed tree instead of the serialized bytes, truncation that never bisects a token, and a content hash taken after redaction.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "README.md", "LICENSE"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": { "build": "tsc", "prepack": "npm run build", "test": "vitest run" },
+  "keywords": ["redaction", "tracing", "otel", "spans", "pii", "observability", "security"],
+  "author": "Nick Raddon",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/nradawg/trace-redact-gate.git" },
+  "engines": { "node": ">=18" },
+  "devDependencies": { "@types/node": "^26.1.2", "typescript": "^5.5.0", "vitest": "^2.0.0" }
+}
