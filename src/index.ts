@@ -332,3 +332,6 @@ export function redactSpanPayload(value: unknown, options: RedactOptions): Redac
 export function canonicalize(value: JsonValue): string {
   return canonicalJson(value);
 }
+
+export { otlpAttributesToRecord, otlpSpanToPayload, otlpValueToJson } from './otlp.js';
+export type { OtlpAnyValue, OtlpKeyValue, OtlpSpanLike } from './otlp.js';

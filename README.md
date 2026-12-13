@@ -120,3 +120,17 @@ The tests run the naive implementation alongside this one where it matters, so t
 ## License
 
 MIT
+
+## OTLP/JSON spans
+
+OTLP writes attributes as a list of `{ key, value: { stringValue } }` pairs. Passed to `redact` unchanged, the attribute name is a value and the object key is always `stringValue`, so key name rules such as `authorization` never fire. Flatten the span first:
+
+```ts
+import { createRedactor, otlpSpanToPayload } from 'trace-redact-gate';
+
+for (const span of resourceSpans.scopeSpans[0].spans) {
+  const { payload, findings } = gate.redact(otlpSpanToPayload(span));
+}
+```
+
+`otlpAttributesToRecord` does the same for a bare attribute list. A repeated attribute key throws rather than letting the later value win. `intValue` is kept as given, because int64 does not fit a JS number. `traceId` and `spanId` are not copied into the payload: the default `hex-token` detector would pseudonymize them, so keep them next to the result instead.
