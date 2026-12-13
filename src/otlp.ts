@@ -71,12 +71,15 @@ export function otlpAttributesToRecord(
   return Object.fromEntries(entries);
 }
 
-/** Flatten one OTLP/JSON span into a plain payload for `redact`. Ids and names are kept. */
+/**
+ * Flatten one OTLP/JSON span into a plain payload for `redact`.
+ *
+ * Trace and span ids are left out on purpose: they are the envelope, not the
+ * payload, and the default hex-token detector would pseudonymize them, which
+ * breaks the join against the collector. Carry them alongside the result.
+ */
 export function otlpSpanToPayload(span: OtlpSpanLike): Record<string, JsonValue> {
   const out: Record<string, JsonValue> = {};
-  if (span.traceId !== undefined) out.traceId = span.traceId;
-  if (span.spanId !== undefined) out.spanId = span.spanId;
-  if (span.parentSpanId !== undefined) out.parentSpanId = span.parentSpanId;
   if (span.name !== undefined) out.name = span.name;
   out.attributes = otlpAttributesToRecord(span.attributes);
   if (span.events && span.events.length > 0) {

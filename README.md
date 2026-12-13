@@ -133,4 +133,4 @@ for (const span of resourceSpans.scopeSpans[0].spans) {
 }
 ```
 
-`otlpAttributesToRecord` does the same for a bare attribute list. A repeated attribute key throws rather than letting the later value win. `intValue` is kept as given, because int64 does not fit a JS number.
+`otlpAttributesToRecord` does the same for a bare attribute list. A repeated attribute key throws rather than letting the later value win. `intValue` is kept as given, because int64 does not fit a JS number. `traceId` and `spanId` are not copied into the payload: the default `hex-token` detector would pseudonymize them, so keep them next to the result instead.

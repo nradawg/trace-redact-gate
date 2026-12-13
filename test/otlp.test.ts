@@ -49,7 +49,9 @@ describe('otlp adapter', () => {
     expect(attrs['gen_ai.system']).toBe('anthropic');
     expect(attrs['server.port']).toBe('443');
     expect(attrs['http.request.header.authorization']).toMatch(/^\[redacted:secret:/);
-    expect(parsed.traceId).toBe(span.traceId);
+    expect(parsed.name).toBe('chat claude');
+    expect(parsed).not.toHaveProperty('traceId');
+    expect(parsed).not.toHaveProperty('spanId');
     expect(result.findings.map((f) => f.rule)).toContain('email');
   });
 
